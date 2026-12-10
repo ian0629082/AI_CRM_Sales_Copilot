@@ -12,7 +12,7 @@ from datetime import date
 
 from sqlalchemy.orm import Session
 
-from app.core.clock import local_day_start_utc
+from app.core.clock import local_day_start_utc, local_today
 from app.core.config import settings
 from app.core.exceptions import (
     AIServiceError,
@@ -147,7 +147,7 @@ class LeadService:
 
         真的長到需要在 SQL 裡篩時，next_follow_up_at 已經有索引了。
         """
-        today = today or date.today()
+        today = today or local_today()
         leads = self.repo.list_for_follow_up(self.current_user.id)
 
         viewing_confirm, new_uncontacted, due = [], [], []
@@ -200,10 +200,26 @@ class LeadService:
             # 兩者要分得開，前端才知道該顯示「請先填寫客戶需求」還是「請稍後重試」。
             raise ValidationError("這位客戶還沒有原始需求描述，無法進行 AI 解析")
 
+        if len(raw) > settings.PARSING_MAX_CHARS:
+            raise ValidationError(
+                f"原始需求最多 {settings.PARSING_MAX_CHARS} 字，請先精簡後再解析"
+            )
+
         cached = self._reusable_analysis(lead_id, raw)
         if cached is not None:
             logger.info("Lead %s 原話未變更，沿用上一次的解析結果", lead_id)
             return lead, cached, True
+
+        self.analysis_repo.lock_daily_quota()
+        day_start = local_day_start_utc()
+        used = self.analysis_repo.count_since(
+            self.current_user.id, REQUIREMENT_PARSING, day_start
+        )
+        if used >= settings.PARSING_DAILY_LIMIT:
+            raise RateLimitError("今天的 AI 需求解析次數已用完，明天再試")
+        global_used = self.analysis_repo.count_all_since(REQUIREMENT_PARSING, day_start)
+        if global_used >= settings.PARSING_GLOBAL_DAILY_LIMIT:
+            raise RateLimitError("今天的 AI 需求解析額度已用完，明天再試")
 
         outcome = self.ai_service.parse_requirement(raw)
         updated_fields = self._apply_requirement(lead, outcome.requirement)
@@ -296,6 +312,7 @@ class LeadService:
         #
         # 順序是刻意的：查不到的客戶要回 404（回 429 等於承認那筆資料存在），
         # 而額度必須在花錢之前擋下來 —— 檢查放在模型呼叫之後就毫無意義了。
+        self.analysis_repo.lock_daily_quota()
         day_start = local_day_start_utc()
 
         used = self.analysis_repo.count_since(
@@ -334,7 +351,7 @@ class LeadService:
                 "已經產生過的建議仍然看得到。"
             )
 
-        today = today or date.today()
+        today = today or local_today()
         score = calculate_score(lead)
         status = follow_up.evaluate(lead, interactions, today)
 

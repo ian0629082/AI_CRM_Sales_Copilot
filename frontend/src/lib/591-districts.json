@@ -1,0 +1,2222 @@
+[
+  {
+    "city": "基隆市",
+    "regionId": 2,
+    "district": "仁愛區",
+    "sectionId": 13
+  },
+  {
+    "city": "基隆市",
+    "regionId": 2,
+    "district": "信義區",
+    "sectionId": 14
+  },
+  {
+    "city": "基隆市",
+    "regionId": 2,
+    "district": "中正區",
+    "sectionId": 15
+  },
+  {
+    "city": "基隆市",
+    "regionId": 2,
+    "district": "中山區",
+    "sectionId": 16
+  },
+  {
+    "city": "基隆市",
+    "regionId": 2,
+    "district": "安樂區",
+    "sectionId": 17
+  },
+  {
+    "city": "基隆市",
+    "regionId": 2,
+    "district": "暖暖區",
+    "sectionId": 18
+  },
+  {
+    "city": "基隆市",
+    "regionId": 2,
+    "district": "七堵區",
+    "sectionId": 19
+  },
+  {
+    "city": "台北市",
+    "regionId": 1,
+    "district": "中正區",
+    "sectionId": 1
+  },
+  {
+    "city": "台北市",
+    "regionId": 1,
+    "district": "大同區",
+    "sectionId": 2
+  },
+  {
+    "city": "台北市",
+    "regionId": 1,
+    "district": "中山區",
+    "sectionId": 3
+  },
+  {
+    "city": "台北市",
+    "regionId": 1,
+    "district": "松山區",
+    "sectionId": 4
+  },
+  {
+    "city": "台北市",
+    "regionId": 1,
+    "district": "大安區",
+    "sectionId": 5
+  },
+  {
+    "city": "台北市",
+    "regionId": 1,
+    "district": "萬華區",
+    "sectionId": 6
+  },
+  {
+    "city": "台北市",
+    "regionId": 1,
+    "district": "信義區",
+    "sectionId": 7
+  },
+  {
+    "city": "台北市",
+    "regionId": 1,
+    "district": "士林區",
+    "sectionId": 8
+  },
+  {
+    "city": "台北市",
+    "regionId": 1,
+    "district": "北投區",
+    "sectionId": 9
+  },
+  {
+    "city": "台北市",
+    "regionId": 1,
+    "district": "內湖區",
+    "sectionId": 10
+  },
+  {
+    "city": "台北市",
+    "regionId": 1,
+    "district": "南港區",
+    "sectionId": 11
+  },
+  {
+    "city": "台北市",
+    "regionId": 1,
+    "district": "文山區",
+    "sectionId": 12
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "萬里區",
+    "sectionId": 20
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "金山區",
+    "sectionId": 21
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "板橋區",
+    "sectionId": 26
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "汐止區",
+    "sectionId": 27
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "深坑區",
+    "sectionId": 28
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "石碇區",
+    "sectionId": 29
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "瑞芳區",
+    "sectionId": 30
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "平溪區",
+    "sectionId": 31
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "雙溪區",
+    "sectionId": 32
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "貢寮區",
+    "sectionId": 33
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "新店區",
+    "sectionId": 34
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "坪林區",
+    "sectionId": 35
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "烏來區",
+    "sectionId": 36
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "永和區",
+    "sectionId": 37
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "中和區",
+    "sectionId": 38
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "土城區",
+    "sectionId": 39
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "三峽區",
+    "sectionId": 40
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "樹林區",
+    "sectionId": 41
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "鶯歌區",
+    "sectionId": 42
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "三重區",
+    "sectionId": 43
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "新莊區",
+    "sectionId": 44
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "泰山區",
+    "sectionId": 45
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "林口區",
+    "sectionId": 46
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "蘆洲區",
+    "sectionId": 47
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "五股區",
+    "sectionId": 48
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "八里區",
+    "sectionId": 49
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "淡水區",
+    "sectionId": 50
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "三芝區",
+    "sectionId": 51
+  },
+  {
+    "city": "新北市",
+    "regionId": 3,
+    "district": "石門區",
+    "sectionId": 52
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "桃園區",
+    "sectionId": 73
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "中壢區",
+    "sectionId": 67
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "平鎮區",
+    "sectionId": 68
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "龍潭區",
+    "sectionId": 69
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "楊梅區",
+    "sectionId": 70
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "新屋區",
+    "sectionId": 71
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "觀音區",
+    "sectionId": 72
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "龜山區",
+    "sectionId": 74
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "八德區",
+    "sectionId": 75
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "大溪區",
+    "sectionId": 76
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "復興區",
+    "sectionId": 77
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "大園區",
+    "sectionId": 78
+  },
+  {
+    "city": "桃園市",
+    "regionId": 6,
+    "district": "蘆竹區",
+    "sectionId": 79
+  },
+  {
+    "city": "新竹市",
+    "regionId": 4,
+    "district": "東區",
+    "sectionId": 371
+  },
+  {
+    "city": "新竹市",
+    "regionId": 4,
+    "district": "北區",
+    "sectionId": 372
+  },
+  {
+    "city": "新竹市",
+    "regionId": 4,
+    "district": "香山區",
+    "sectionId": 370
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "竹北市",
+    "sectionId": 54
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "湖口鄉",
+    "sectionId": 55
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "新豐鄉",
+    "sectionId": 56
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "新埔鎮",
+    "sectionId": 57
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "關西鎮",
+    "sectionId": 58
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "芎林鄉",
+    "sectionId": 59
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "寶山鄉",
+    "sectionId": 60
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "竹東鎮",
+    "sectionId": 61
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "五峰鄉",
+    "sectionId": 62
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "橫山鄉",
+    "sectionId": 63
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "尖石鄉",
+    "sectionId": 64
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "北埔鄉",
+    "sectionId": 65
+  },
+  {
+    "city": "新竹縣",
+    "regionId": 5,
+    "district": "峨嵋鄉",
+    "sectionId": 66
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "苗栗市",
+    "sectionId": 88
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "竹南鎮",
+    "sectionId": 80
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "頭份市",
+    "sectionId": 81
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "三灣鄉",
+    "sectionId": 82
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "南庄鄉",
+    "sectionId": 83
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "獅潭鄉",
+    "sectionId": 84
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "後龍鎮",
+    "sectionId": 85
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "通霄鎮",
+    "sectionId": 86
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "苑裡鎮",
+    "sectionId": 87
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "造橋鄉",
+    "sectionId": 89
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "頭屋鄉",
+    "sectionId": 90
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "公館鄉",
+    "sectionId": 91
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "大湖鄉",
+    "sectionId": 92
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "泰安鄉",
+    "sectionId": 93
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "銅鑼鄉",
+    "sectionId": 94
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "三義鄉",
+    "sectionId": 95
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "西湖鄉",
+    "sectionId": 96
+  },
+  {
+    "city": "苗栗縣",
+    "regionId": 7,
+    "district": "卓蘭鎮",
+    "sectionId": 97
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "中區",
+    "sectionId": 98
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "東區",
+    "sectionId": 99
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "南區",
+    "sectionId": 100
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "西區",
+    "sectionId": 101
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "北區",
+    "sectionId": 102
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "北屯區",
+    "sectionId": 103
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "西屯區",
+    "sectionId": 104
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "南屯區",
+    "sectionId": 105
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "太平區",
+    "sectionId": 106
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "大里區",
+    "sectionId": 107
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "霧峰區",
+    "sectionId": 108
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "烏日區",
+    "sectionId": 109
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "豐原區",
+    "sectionId": 110
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "后里區",
+    "sectionId": 111
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "石岡區",
+    "sectionId": 112
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "東勢區",
+    "sectionId": 113
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "和平區",
+    "sectionId": 114
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "新社區",
+    "sectionId": 115
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "潭子區",
+    "sectionId": 116
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "大雅區",
+    "sectionId": 117
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "神岡區",
+    "sectionId": 118
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "大肚區",
+    "sectionId": 119
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "沙鹿區",
+    "sectionId": 120
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "龍井區",
+    "sectionId": 121
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "梧棲區",
+    "sectionId": 122
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "清水區",
+    "sectionId": 123
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "大甲區",
+    "sectionId": 124
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "外埔區",
+    "sectionId": 125
+  },
+  {
+    "city": "台中市",
+    "regionId": 8,
+    "district": "大安區",
+    "sectionId": 126
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "彰化市",
+    "sectionId": 127
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "芬園鄉",
+    "sectionId": 128
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "花壇鄉",
+    "sectionId": 129
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "秀水鄉",
+    "sectionId": 130
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "鹿港鎮",
+    "sectionId": 131
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "福興鄉",
+    "sectionId": 132
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "線西鄉",
+    "sectionId": 133
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "和美鎮",
+    "sectionId": 134
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "伸港鄉",
+    "sectionId": 135
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "員林市",
+    "sectionId": 136
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "社頭鄉",
+    "sectionId": 137
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "永靖鄉",
+    "sectionId": 138
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "埔心鄉",
+    "sectionId": 139
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "溪湖鎮",
+    "sectionId": 140
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "大村鄉",
+    "sectionId": 141
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "埔鹽鄉",
+    "sectionId": 142
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "田中鎮",
+    "sectionId": 143
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "北斗鎮",
+    "sectionId": 144
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "田尾鄉",
+    "sectionId": 145
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "埤頭鄉",
+    "sectionId": 146
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "溪州鄉",
+    "sectionId": 147
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "竹塘鄉",
+    "sectionId": 148
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "二林鎮",
+    "sectionId": 149
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "大城鄉",
+    "sectionId": 150
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "芳苑鄉",
+    "sectionId": 151
+  },
+  {
+    "city": "彰化縣",
+    "regionId": 10,
+    "district": "二水鄉",
+    "sectionId": 152
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "南投市",
+    "sectionId": 153
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "中寮鄉",
+    "sectionId": 154
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "草屯鎮",
+    "sectionId": 155
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "國姓鄉",
+    "sectionId": 156
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "埔里鎮",
+    "sectionId": 157
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "仁愛鄉",
+    "sectionId": 158
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "名間鄉",
+    "sectionId": 159
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "集集鎮",
+    "sectionId": 160
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "水里鄉",
+    "sectionId": 161
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "魚池鄉",
+    "sectionId": 162
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "信義鄉",
+    "sectionId": 163
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "竹山鎮",
+    "sectionId": 164
+  },
+  {
+    "city": "南投縣",
+    "regionId": 11,
+    "district": "鹿谷鄉",
+    "sectionId": 165
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "斗南鎮",
+    "sectionId": 185
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "大埤鄉",
+    "sectionId": 186
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "虎尾鎮",
+    "sectionId": 187
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "土庫鎮",
+    "sectionId": 188
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "褒忠鄉",
+    "sectionId": 189
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "東勢鄉",
+    "sectionId": 190
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "臺西鄉",
+    "sectionId": 191
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "崙背鄉",
+    "sectionId": 192
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "麥寮鄉",
+    "sectionId": 193
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "斗六市",
+    "sectionId": 194
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "林內鄉",
+    "sectionId": 195
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "古坑鄉",
+    "sectionId": 196
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "莿桐鄉",
+    "sectionId": 197
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "西螺鎮",
+    "sectionId": 198
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "二崙鄉",
+    "sectionId": 199
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "北港鎮",
+    "sectionId": 200
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "水林鄉",
+    "sectionId": 201
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "口湖鄉",
+    "sectionId": 202
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "四湖鄉",
+    "sectionId": 203
+  },
+  {
+    "city": "雲林縣",
+    "regionId": 14,
+    "district": "元長鄉",
+    "sectionId": 204
+  },
+  {
+    "city": "嘉義市",
+    "regionId": 12,
+    "district": "西區",
+    "sectionId": 373
+  },
+  {
+    "city": "嘉義市",
+    "regionId": 12,
+    "district": "東區",
+    "sectionId": 374
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "番路鄉",
+    "sectionId": 167
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "梅山鄉",
+    "sectionId": 168
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "竹崎鄉",
+    "sectionId": 169
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "阿里山鄉",
+    "sectionId": 170
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "中埔鄉",
+    "sectionId": 171
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "大埔鄉",
+    "sectionId": 172
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "水上鄉",
+    "sectionId": 173
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "鹿草鄉",
+    "sectionId": 174
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "太保市",
+    "sectionId": 175
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "朴子市",
+    "sectionId": 176
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "東石鄉",
+    "sectionId": 177
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "六腳鄉",
+    "sectionId": 178
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "新港鄉",
+    "sectionId": 179
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "民雄鄉",
+    "sectionId": 180
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "大林鎮",
+    "sectionId": 181
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "溪口鄉",
+    "sectionId": 182
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "義竹鄉",
+    "sectionId": 183
+  },
+  {
+    "city": "嘉義縣",
+    "regionId": 13,
+    "district": "布袋鎮",
+    "sectionId": 184
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "東區",
+    "sectionId": 206
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "南區",
+    "sectionId": 207
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "中西區",
+    "sectionId": 208
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "北區",
+    "sectionId": 209
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "安平區",
+    "sectionId": 210
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "安南區",
+    "sectionId": 211
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "永康區",
+    "sectionId": 212
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "歸仁區",
+    "sectionId": 213
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "新化區",
+    "sectionId": 214
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "左鎮區",
+    "sectionId": 215
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "玉井區",
+    "sectionId": 216
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "楠西區",
+    "sectionId": 217
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "南化區",
+    "sectionId": 218
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "仁德區",
+    "sectionId": 219
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "關廟區",
+    "sectionId": 220
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "龍崎區",
+    "sectionId": 221
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "官田區",
+    "sectionId": 222
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "麻豆區",
+    "sectionId": 223
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "佳里區",
+    "sectionId": 224
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "西港區",
+    "sectionId": 225
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "七股區",
+    "sectionId": 226
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "將軍區",
+    "sectionId": 227
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "學甲區",
+    "sectionId": 228
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "北門區",
+    "sectionId": 229
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "新營區",
+    "sectionId": 230
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "後壁區",
+    "sectionId": 231
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "白河區",
+    "sectionId": 232
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "東山區",
+    "sectionId": 233
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "六甲區",
+    "sectionId": 234
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "下營區",
+    "sectionId": 235
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "柳營區",
+    "sectionId": 236
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "鹽水區",
+    "sectionId": 237
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "善化區",
+    "sectionId": 238
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "大內區",
+    "sectionId": 239
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "山上區",
+    "sectionId": 240
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "新市區",
+    "sectionId": 241
+  },
+  {
+    "city": "台南市",
+    "regionId": 15,
+    "district": "安定區",
+    "sectionId": 242
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "新興區",
+    "sectionId": 243
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "前金區",
+    "sectionId": 244
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "苓雅區",
+    "sectionId": 245
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "鹽埕區",
+    "sectionId": 246
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "鼓山區",
+    "sectionId": 247
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "旗津區",
+    "sectionId": 248
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "前鎮區",
+    "sectionId": 249
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "三民區",
+    "sectionId": 250
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "楠梓區",
+    "sectionId": 251
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "小港區",
+    "sectionId": 252
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "左營區",
+    "sectionId": 253
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "仁武區",
+    "sectionId": 254
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "大社區",
+    "sectionId": 255
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "岡山區",
+    "sectionId": 258
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "路竹區",
+    "sectionId": 259
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "阿蓮區",
+    "sectionId": 260
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "田寮區",
+    "sectionId": 261
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "燕巢區",
+    "sectionId": 262
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "橋頭區",
+    "sectionId": 263
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "梓官區",
+    "sectionId": 264
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "彌陀區",
+    "sectionId": 265
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "永安區",
+    "sectionId": 266
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "湖內區",
+    "sectionId": 267
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "鳳山區",
+    "sectionId": 268
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "大寮區",
+    "sectionId": 269
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "林園區",
+    "sectionId": 270
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "鳥松區",
+    "sectionId": 271
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "大樹區",
+    "sectionId": 272
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "旗山區",
+    "sectionId": 273
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "美濃區",
+    "sectionId": 274
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "六龜區",
+    "sectionId": 275
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "內門區",
+    "sectionId": 276
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "杉林區",
+    "sectionId": 277
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "甲仙區",
+    "sectionId": 278
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "桃源區",
+    "sectionId": 279
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "那瑪夏區",
+    "sectionId": 280
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "茂林區",
+    "sectionId": 281
+  },
+  {
+    "city": "高雄市",
+    "regionId": 17,
+    "district": "茄萣區",
+    "sectionId": 282
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "屏東市",
+    "sectionId": 295
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "三地門鄉",
+    "sectionId": 296
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "霧臺鄉",
+    "sectionId": 297
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "瑪家鄉",
+    "sectionId": 298
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "九如鄉",
+    "sectionId": 299
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "里港鄉",
+    "sectionId": 300
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "高樹鄉",
+    "sectionId": 301
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "鹽埔鄉",
+    "sectionId": 302
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "長治鄉",
+    "sectionId": 303
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "麟洛鄉",
+    "sectionId": 304
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "竹田鄉",
+    "sectionId": 305
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "內埔鄉",
+    "sectionId": 306
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "萬丹鄉",
+    "sectionId": 307
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "潮州鎮",
+    "sectionId": 308
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "泰武鄉",
+    "sectionId": 309
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "來義鄉",
+    "sectionId": 310
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "萬巒鄉",
+    "sectionId": 311
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "崁頂鄉",
+    "sectionId": 312
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "新埤鄉",
+    "sectionId": 313
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "南州鄉",
+    "sectionId": 314
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "林邊鄉",
+    "sectionId": 315
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "東港鎮",
+    "sectionId": 316
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "琉球鄉",
+    "sectionId": 317
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "佳冬鄉",
+    "sectionId": 318
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "新園鄉",
+    "sectionId": 319
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "枋寮鄉",
+    "sectionId": 320
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "枋山鄉",
+    "sectionId": 321
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "春日鄉",
+    "sectionId": 322
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "獅子鄉",
+    "sectionId": 323
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "車城鄉",
+    "sectionId": 324
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "牡丹鄉",
+    "sectionId": 325
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "恆春鎮",
+    "sectionId": 326
+  },
+  {
+    "city": "屏東縣",
+    "regionId": 19,
+    "district": "滿州鄉",
+    "sectionId": 327
+  },
+  {
+    "city": "宜蘭縣",
+    "regionId": 21,
+    "district": "宜蘭市",
+    "sectionId": 328
+  },
+  {
+    "city": "宜蘭縣",
+    "regionId": 21,
+    "district": "頭城鎮",
+    "sectionId": 329
+  },
+  {
+    "city": "宜蘭縣",
+    "regionId": 21,
+    "district": "礁溪鄉",
+    "sectionId": 330
+  },
+  {
+    "city": "宜蘭縣",
+    "regionId": 21,
+    "district": "壯圍鄉",
+    "sectionId": 331
+  },
+  {
+    "city": "宜蘭縣",
+    "regionId": 21,
+    "district": "員山鄉",
+    "sectionId": 332
+  },
+  {
+    "city": "宜蘭縣",
+    "regionId": 21,
+    "district": "羅東鎮",
+    "sectionId": 333
+  },
+  {
+    "city": "宜蘭縣",
+    "regionId": 21,
+    "district": "三星鄉",
+    "sectionId": 334
+  },
+  {
+    "city": "宜蘭縣",
+    "regionId": 21,
+    "district": "大同鄉",
+    "sectionId": 335
+  },
+  {
+    "city": "宜蘭縣",
+    "regionId": 21,
+    "district": "五結鄉",
+    "sectionId": 336
+  },
+  {
+    "city": "宜蘭縣",
+    "regionId": 21,
+    "district": "冬山鄉",
+    "sectionId": 337
+  },
+  {
+    "city": "宜蘭縣",
+    "regionId": 21,
+    "district": "蘇澳鎮",
+    "sectionId": 338
+  },
+  {
+    "city": "宜蘭縣",
+    "regionId": 21,
+    "district": "南澳鄉",
+    "sectionId": 339
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "花蓮市",
+    "sectionId": 357
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "新城鄉",
+    "sectionId": 358
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "秀林鄉",
+    "sectionId": 359
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "吉安鄉",
+    "sectionId": 360
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "壽豐鄉",
+    "sectionId": 361
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "鳳林鎮",
+    "sectionId": 362
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "光復鄉",
+    "sectionId": 363
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "豐濱鄉",
+    "sectionId": 364
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "瑞穗鄉",
+    "sectionId": 365
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "萬榮鄉",
+    "sectionId": 366
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "玉里鎮",
+    "sectionId": 367
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "卓溪鄉",
+    "sectionId": 368
+  },
+  {
+    "city": "花蓮縣",
+    "regionId": 23,
+    "district": "富里鄉",
+    "sectionId": 369
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "台東市",
+    "sectionId": 341
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "綠島鄉",
+    "sectionId": 342
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "蘭嶼鄉",
+    "sectionId": 343
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "延平鄉",
+    "sectionId": 344
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "卑南鄉",
+    "sectionId": 345
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "鹿野鄉",
+    "sectionId": 346
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "關山鎮",
+    "sectionId": 347
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "海端鄉",
+    "sectionId": 348
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "池上鄉",
+    "sectionId": 349
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "東河鄉",
+    "sectionId": 350
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "成功鎮",
+    "sectionId": 351
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "長濱鄉",
+    "sectionId": 352
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "太麻里鄉",
+    "sectionId": 353
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "金峰鄉",
+    "sectionId": 354
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "大武鄉",
+    "sectionId": 355
+  },
+  {
+    "city": "台東縣",
+    "regionId": 22,
+    "district": "達仁鄉",
+    "sectionId": 356
+  },
+  {
+    "city": "澎湖縣",
+    "regionId": 24,
+    "district": "馬公市",
+    "sectionId": 283
+  },
+  {
+    "city": "澎湖縣",
+    "regionId": 24,
+    "district": "西嶼鄉",
+    "sectionId": 284
+  },
+  {
+    "city": "澎湖縣",
+    "regionId": 24,
+    "district": "望安鄉",
+    "sectionId": 285
+  },
+  {
+    "city": "澎湖縣",
+    "regionId": 24,
+    "district": "七美鄉",
+    "sectionId": 286
+  },
+  {
+    "city": "澎湖縣",
+    "regionId": 24,
+    "district": "白沙鄉",
+    "sectionId": 287
+  },
+  {
+    "city": "澎湖縣",
+    "regionId": 24,
+    "district": "湖西鄉",
+    "sectionId": 288
+  },
+  {
+    "city": "金門縣",
+    "regionId": 25,
+    "district": "金沙鎮",
+    "sectionId": 289
+  },
+  {
+    "city": "金門縣",
+    "regionId": 25,
+    "district": "金湖鎮",
+    "sectionId": 290
+  },
+  {
+    "city": "金門縣",
+    "regionId": 25,
+    "district": "金寧鄉",
+    "sectionId": 291
+  },
+  {
+    "city": "金門縣",
+    "regionId": 25,
+    "district": "金城鎮",
+    "sectionId": 292
+  },
+  {
+    "city": "金門縣",
+    "regionId": 25,
+    "district": "烈嶼鄉",
+    "sectionId": 293
+  },
+  {
+    "city": "金門縣",
+    "regionId": 25,
+    "district": "烏坵鄉",
+    "sectionId": 294
+  },
+  {
+    "city": "連江縣",
+    "regionId": 26,
+    "district": "南竿鄉",
+    "sectionId": 22
+  },
+  {
+    "city": "連江縣",
+    "regionId": 26,
+    "district": "北竿鄉",
+    "sectionId": 23
+  },
+  {
+    "city": "連江縣",
+    "regionId": 26,
+    "district": "莒光鄉",
+    "sectionId": 24
+  },
+  {
+    "city": "連江縣",
+    "regionId": 26,
+    "district": "東引鄉",
+    "sectionId": 25
+  },
+  {
+    "city": "連江縣",
+    "regionId": 26,
+    "district": "東沙",
+    "sectionId": 256
+  },
+  {
+    "city": "連江縣",
+    "regionId": 26,
+    "district": "南沙",
+    "sectionId": 257
+  }
+]

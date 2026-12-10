@@ -16,8 +16,8 @@ class InteractionRepository:
 
     def create(self, interaction: Interaction) -> Interaction:
         self.db.add(interaction)
-        self.db.commit()
-        self.db.refresh(interaction)
+        # 與 Lead 的狀態及提醒日一起由 Service 提交，避免只存下互動。
+        self.db.flush()
         return interaction
 
     def list_by_lead(self, lead_id: int) -> list[Interaction]:

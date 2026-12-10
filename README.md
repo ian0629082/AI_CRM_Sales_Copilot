@@ -1,6 +1,8 @@
 # AI CRM Sales Copilot
 
-AI 驅動的房仲業務 CRM 助手：把客戶的自然語言需求轉成結構化資料，用 Rule Engine 計算 Lead Score，並產生 Follow-up 建議。
+AI 驅動的房仲業務 CRM 助手：把客戶的自然語言需求轉成結構化資料，用 Rule Engine 計算 Lead Score，產生 Follow-up 建議，並依需求開啟 591 售屋搜尋。
+
+房源搜尋只產生前往 591 的連結，不擷取或儲存平台房源。行政區代碼來自 [591 公開網站地圖](https://www.591.com.tw/sitemap.html)，涵蓋 22 縣市、370 個行政區；同名行政區若無法判定縣市，畫面會請業務選擇。商圈、學校等非行政區地名也可在選定縣市後帶入 591 關鍵字搜尋。售價、部分格局、屋齡、含車位及公寓類型可帶入；無法由搜尋條件確認的需求會提示人工核對。業務可將房源連結與推薦理由記在客戶互動紀錄，並安排次日跟進。網址參數若隨 591 改動，可執行 `frontend/scripts/update-591-districts.ps1` 更新行政區代碼，再驗證搜尋頁面。
 
 **線上版本**
 
@@ -28,9 +30,11 @@ AI 驅動的房仲業務 CRM 助手：把客戶的自然語言需求轉成結構
 | 5 | Lead Scoring + AI Follow-up 建議 | ✅ |
 | 6 | Quality：Testing / Logging / Error Handling / Security | ✅ |
 | 7 | Deployment：CI/CD、Vercel + Render 上線 | ✅ **← MVP 完成** |
-| 8～11 | n8n / RAG / AI Copilot / Tool Calling Agent | ⬜ |
+| 8 | n8n Automation | ⬜ |
+| 9 | 房源搜尋連結、推薦紀錄與既有問題修正 | ✅ 程式完成，待部署 |
+| 10～11 | AI Copilot / Tool Calling Agent | ⬜ |
 
-後端測試 **342 個**。
+後端測試 **349 個**（本機完整測試通過）。
 
 ## 技術選擇
 

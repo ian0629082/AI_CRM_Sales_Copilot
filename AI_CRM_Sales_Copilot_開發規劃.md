@@ -17,7 +17,7 @@
 - 整理客戶互動紀錄
 - 透過 Dashboard 掌握業務狀況
 - 後續加入 n8n 自動化
-- 後續加入 RAG 知識庫
+- 依客戶需求產生 591 售屋搜尋連結並記錄推薦
 - 最終加入 AI Copilot / Agent
 
 ---
@@ -35,7 +35,7 @@
 3. 商業邏輯與 AI 判斷必須分開
 4. 可用規則判斷的事情，不應全部交給 LLM
 5. 每個 AI 功能都應該有可以驗證效果的方法
-6. 不要一開始同時做 RAG、Agent、n8n、Dashboard 等所有功能
+6. 不要一開始同時做 Agent、n8n、Dashboard 等所有功能
 7. 採用 Vertical Slice 開發，而不是 Backend 全做完才接 Frontend
 
 ---
@@ -63,7 +63,7 @@
 
 因此本專案透過：
 
-> CRM + LLM + Rule Engine + Automation + RAG
+> CRM + LLM + Rule Engine + Automation + 房源搜尋
 
 降低業務在資料整理與客戶追蹤上的時間成本。
 
@@ -165,9 +165,7 @@ AI Analysis
                   │
         ┌─────────┼─────────┐
         ▼         ▼         ▼
-   PostgreSQL    LLM       RAG
-                            │
-                       Vector DB
+   PostgreSQL    LLM    房源搜尋連結
 ```
 
 最終：
@@ -181,7 +179,7 @@ Tool Calling
     ├── get_leads()
     ├── get_lead()
     ├── get_interactions()
-    ├── search_knowledge()
+    ├── open_property_search()
     └── generate_follow_up()
 ```
 
@@ -255,16 +253,9 @@ Backend 應包裝一層 AI Service，不要直接把模型 API 寫死在 Route �
 - Daily Follow-up
 - CRM Workflow Automation
 
-### RAG
+### 房源搜尋
 
-後續可以使用：
-
-- pgvector
-- Supabase Vector
-- Chroma
-- Qdrant
-
-視專案需求決定。
+以已驗證的 591 售屋網址參數帶入搜尋條件；未驗證條件由業務到平台手動確認。不抓取房源資料，房源資訊以平台頁面為準。
 
 ---
 
@@ -285,7 +276,7 @@ Backend 應包裝一層 AI Service，不要直接把模型 API 寫死在 Route �
 | Testing | ✅ |
 | Demo Deployment | ✅ |
 | n8n | V2 |
-| RAG | V2 |
+| 房源搜尋與推薦紀錄 | V2 |
 | AI Copilot | V3 |
 | Agent | V3 |
 | LINE Integration | V3 |
@@ -1070,104 +1061,15 @@ PostgreSQL
 
 ---
 
-### Phase 23：RAG Knowledge Base
+### Phase 23：房源搜尋與推薦紀錄
 
-因為作品沒有真正公司內部資料，可以建立：
-
-**虛構公司的 Domain Knowledge Base**
-
-例如：
-
-```text
-knowledge_base/
-
-├── company/
-│   ├── sales_sop.md
-│   ├── customer_followup_policy.md
-│   └── lead_management_rule.md
-│
-├── properties/
-│   ├── property_A.md
-│   ├── property_B.md
-│   └── property_C.md
-│
-├── faq/
-│   ├── mortgage_faq.md
-│   ├── viewing_faq.md
-│   └── contract_faq.md
-│
-└── scripts/
-    ├── hot_lead_script.md
-    └── cold_lead_script.md
-```
-
-RAG 流程：
-
-```text
-Documents
-   ↓
-Chunking
-   ↓
-Embedding
-   ↓
-Vector DB
-   ↓
-Retrieval
-   ↓
-LLM
-   ↓
-Answer + Source
-```
-
----
-
-### Phase 24：RAG Demo 設計
-
-刻意設計有辨識難度的資料，例如：
-
-```text
-A
-2000萬
-3房
-沒有車位
-
-B
-2100萬
-3房
-有車位
-
-C
-1900萬
-2房
-有車位
-```
-
-詢問：
-
-```text
-預算2000萬內，
-三房，
-一定要有車位，
-有哪些符合？
-```
-
-正確答案：
-
-```text
-目前沒有完全符合條件的物件。
-```
-
-藉此展示：
-
-- Retrieval Accuracy
-- Context Understanding
-- Hallucination Control
+從 CRM 的地區、預算、房數與車位需求產生 591 售屋搜尋連結。僅使用已在平台驗證的網址參數；其他條件列為人工確認項目。業務挑選房源後，將平台連結與推薦理由寫入互動紀錄，次日提醒跟進。房源資料不由本系統擷取或儲存。
 
 ---
 
 ### Phase 25：AI Copilot
 
-RAG、CRM、Scoring 都穩定後再加入。
+CRM、Scoring、房源搜尋都穩定後再加入。
 
 例如：
 
@@ -1339,18 +1241,16 @@ Daily Follow-up
 Email Notification
 ```
 
-### Sprint 9：RAG
+### Sprint 9：房源搜尋與推薦紀錄
 
 加入：
 
 ```text
-Knowledge Base
-Chunking
-Embedding
-Vector DB
-Retrieval
-Citation
-RAG Evaluation
+591 搜尋連結
+已驗證條件自動帶入
+未驗證條件人工確認
+推薦理由與連結記錄
+次日跟進
 ```
 
 ### Sprint 10：AI Copilot
@@ -1371,7 +1271,7 @@ Today's Priority Leads
 Tool Calling
 Agent Orchestration
 CRM Tools
-RAG Tools
+CRM 與房源搜尋 Tools
 ```
 
 ---
@@ -1388,7 +1288,7 @@ feature/interaction
 feature/ai-analysis
 feature/lead-scoring
 feature/dashboard
-feature/rag
+feature/property-search
 ```
 
 流程：
@@ -1451,7 +1351,7 @@ GitHub README 建議：
 ## AI Workflow
 ## Lead Scoring
 ## AI Evaluation
-## RAG
+## 房源搜尋
 ## Database Schema
 ## API Documentation
 ## n8n Workflow
@@ -1635,7 +1535,7 @@ Future Roadmap
 - 建立 CRM Dashboard
 - 建立 CI/CD Pipeline
 - 後續加入 n8n Automation
-- 後續加入 RAG Knowledge Base
+- 加入 591 售屋搜尋連結與推薦紀錄
 - 後續加入 AI Copilot / Tool Calling Agent
 
 ---
@@ -1680,9 +1580,7 @@ MVP 完成
         ↓
 n8n
         ↓
-RAG
-        ↓
-RAG Evaluation
+房源搜尋與推薦紀錄
         ↓
 AI Copilot
         ↓
@@ -1711,7 +1609,7 @@ LLM 處理非結構化資訊
 Rule Engine 處理可確定的商業規則
 Evaluation 驗證 AI 效果
 n8n 處理 Workflow Automation
-RAG 提供企業知識
+房源搜尋提供平台連結與人工核對條件
 Agent 最後負責 Orchestration
 ```
 
@@ -1726,7 +1624,7 @@ CRM
 AI Parsing
 Scoring
 Follow-up
-RAG
+房源搜尋
 ```
 
 每個能力做好並驗證。
@@ -1742,7 +1640,7 @@ RAG
 - AI Integration 能力
 - AI Evaluation 能力
 - Automation 能力
-- RAG 能力
+- 房源搜尋與推薦紀錄能力
 - System Design 能力
 
 的完整 AI 應用專案。

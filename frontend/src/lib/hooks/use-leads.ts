@@ -27,6 +27,13 @@ export function useLeads(params: LeadListParams = {}) {
   });
 }
 
+export function useAllLeads() {
+  return useQuery({
+    queryKey: [...leadKeys.all, "all-pages"],
+    queryFn: leadsApi.listAllLeads,
+  });
+}
+
 export function useLead(id: number) {
   return useQuery({
     queryKey: leadKeys.detail(id),

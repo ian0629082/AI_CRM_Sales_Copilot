@@ -26,9 +26,13 @@
 tests/test_evaluation_metrics.py 有一條測試同時守著兩邊。
 """
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 from sqlalchemy.orm import Session
+
+from app.core.clock import local_today
+from app.core.config import settings
 
 from app.models.enums import (
     InteractionType,
@@ -129,7 +133,7 @@ def create_for(db: Session, owner: User) -> int:
     **不 commit**：由呼叫端跟註冊本身一起提交。
     這樣「使用者建好了但範例資料失敗」這種半套狀態不會存在。
     """
-    today = date.today()
+    today = local_today()
 
     for spec in STARTER_LEADS:
         lead = Lead(
@@ -152,7 +156,7 @@ def create_for(db: Session, owner: User) -> int:
             lead.viewing_scheduled_at = datetime.combine(
                 today + timedelta(days=days),
                 datetime.min.time().replace(hour=hour),
-                tzinfo=timezone.utc,
+                tzinfo=ZoneInfo(settings.LOCAL_TIMEZONE),
             )
 
         # 分數由同一套規則算，不寫死 —— 否則調整權重之後，
