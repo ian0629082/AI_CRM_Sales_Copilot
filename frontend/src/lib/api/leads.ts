@@ -34,6 +34,19 @@ export function listLeads(params: LeadListParams = {}): Promise<LeadListResponse
   return apiRequest<LeadListResponse>(`/leads${buildQuery(params)}`);
 }
 
+/** Dashboard 要統計全部客戶，不能只用 API 第一頁的 200 筆。 */
+export async function listAllLeads(): Promise<LeadListResponse> {
+  const items: Lead[] = [];
+  let total = 0;
+  do {
+    const page = await listLeads({ skip: items.length, limit: 200 });
+    total = page.total;
+    items.push(...page.items);
+    if (page.items.length === 0) break;
+  } while (items.length < total);
+  return { items, total };
+}
+
 /**
  * 今天該聯絡誰。
  *

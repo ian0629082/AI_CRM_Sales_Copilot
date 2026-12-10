@@ -32,6 +32,30 @@ from tests.test_follow_up_advice import (  # noqa: F401  fixture 一起帶進來
     advice_client,
     fake_llm,
 )
+from tests.test_ai_parsing import (  # noqa: F401  使用既有的假模型與登入測試設定
+    ai_client,
+    fake_llm as parsing_fake_llm,
+    _create_lead as create_parsing_lead,
+)
+
+
+def test_parsing_limit_blocks_before_model(ai_client, parsing_fake_llm, monkeypatch):
+    monkeypatch.setattr(settings, "PARSING_DAILY_LIMIT", 1)
+    monkeypatch.setattr(settings, "PARSING_GLOBAL_DAILY_LIMIT", 999)
+    lead = create_parsing_lead(ai_client)
+    url = f"{PREFIX}/leads/{lead['id']}/analyze"
+    assert ai_client.post(url).status_code == 200
+    ai_client.patch(f"{PREFIX}/leads/{lead['id']}", json={"raw_requirement": "改找兩房"})
+    calls_before = len(parsing_fake_llm.calls)
+    assert ai_client.post(url).status_code == 429
+    assert len(parsing_fake_llm.calls) == calls_before
+
+
+def test_parsing_rejects_excessive_input(ai_client, parsing_fake_llm, monkeypatch):
+    monkeypatch.setattr(settings, "PARSING_MAX_CHARS", 20)
+    lead = create_parsing_lead(ai_client, raw_requirement="太長的客戶需求描述" * 10)
+    assert ai_client.post(f"{PREFIX}/leads/{lead['id']}/analyze").status_code == 422
+    assert parsing_fake_llm.calls == []
 
 
 @pytest.fixture

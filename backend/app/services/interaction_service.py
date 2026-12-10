@@ -7,11 +7,12 @@
 """
 
 import logging
-from datetime import date, timedelta
+from datetime import timedelta
 
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import NotFoundError
+from app.core.clock import local_today
 from app.models.enums import LeadStatus
 from app.models.interaction import Interaction
 from app.models.lead import Lead
@@ -95,7 +96,7 @@ class InteractionService:
         if days is None:
             days = default_follow_up_days(payload.type)
 
-        lead.next_follow_up_at = date.today() + timedelta(days=days)
+        lead.next_follow_up_at = local_today() + timedelta(days=days)
         # 重新聯絡就等於解除靜音：業務又開始跟這個客戶了
         lead.follow_up_muted = False
 

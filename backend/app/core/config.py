@@ -79,6 +79,9 @@ class Settings(BaseSettings):
     # 20 比個人上限的 10 只高一倍是刻意的：這是練習專案，
     # 真正需要連續按十幾次的場合只有自己在試功能的時候。
     FOLLOW_UP_GLOBAL_DAILY_LIMIT: int = 20
+    PARSING_DAILY_LIMIT: int = 10
+    PARSING_GLOBAL_DAILY_LIMIT: int = 30
+    PARSING_MAX_CHARS: int = 2000
 
     # 日界線用台北時間算，不用 UTC。
     # 伺服器跑在 UTC，若照 UTC 算，額度會在台灣時間早上八點重置 ——

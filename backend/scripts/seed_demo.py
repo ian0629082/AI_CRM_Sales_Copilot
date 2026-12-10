@@ -28,7 +28,11 @@ tests/test_evaluation_metrics.py 有一條測試在守這件事。
 from __future__ import annotations
 
 import argparse
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+from app.core.clock import local_today
+from app.core.config import settings
 
 from app.db.database import SessionLocal
 from app.models.enums import (
@@ -440,7 +444,7 @@ def _utc(days_ago: int) -> datetime:
 
 
 def build(db, owner: User) -> int:
-    today = date.today()
+    today = local_today()
 
     for spec in LEADS:
         lead = Lead(
@@ -470,7 +474,7 @@ def build(db, owner: User) -> int:
             lead.viewing_scheduled_at = datetime.combine(
                 today + timedelta(days=days),
                 datetime.min.time().replace(hour=hour),
-                tzinfo=timezone.utc,
+                tzinfo=ZoneInfo(settings.LOCAL_TIMEZONE),
             )
 
         # 分數由同一套規則算出來，不是寫死的 ——

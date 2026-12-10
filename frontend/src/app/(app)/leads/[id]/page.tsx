@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { EditLeadDialog } from "@/components/leads/edit-lead-dialog";
+import { PropertyRecommendationNote, PropertySearchCard } from "@/components/leads/property-search-card";
 import { RequestIdHint } from "@/components/request-id-hint";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -115,9 +116,11 @@ function hasPassed(isoDateTime: string): boolean {
 
 /** 提醒日是不是已經到了或過了。後端用同一條判斷決定要不要進待跟進清單。 */
 function isOverdue(isoDate: string): boolean {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return new Date(isoDate) <= today;
+  // YYYY-MM-DD 是純日期；new Date(isoDate) 會被解析成 UTC 午夜。
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(new Date());
+  return isoDate <= today;
 }
 
 /** 顯示單一欄位。值為空時統一顯示破折號，避免畫面出現空白洞。 */
@@ -749,7 +752,7 @@ export default function LeadDetailPage() {
                             {formatDateTime(item.created_at)}
                           </span>
                         </div>
-                        <p className="text-sm whitespace-pre-wrap">{item.content}</p>
+                        <PropertyRecommendationNote content={item.content} />
                       </div>
                     </li>
                   ))}
@@ -813,6 +816,8 @@ export default function LeadDetailPage() {
               </p>
             </CardContent>
           </Card>
+
+          <PropertySearchCard lead={lead} />
 
           <Card>
             <CardHeader>

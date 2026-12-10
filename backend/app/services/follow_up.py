@@ -32,6 +32,7 @@ from dataclasses import dataclass
 from datetime import date
 from enum import Enum
 
+from app.core.clock import local_date, local_datetime
 from app.models.enums import InteractionType, LeadStatus
 from app.models.interaction import Interaction
 from app.models.lead import Lead
@@ -137,17 +138,17 @@ def evaluate(
     # 只提醒前一天，不提醒當天 —— 當天才確認，客戶已經沒有時間重新安排，
     # 確認了也來不及補救。這是業務實務判斷，不是技術限制。
     if lead.viewing_scheduled_at is not None:
-        days_until = (lead.viewing_scheduled_at.date() - today).days
+        days_until = (local_date(lead.viewing_scheduled_at) - today).days
         if days_until == VIEWING_CONFIRM_DAYS_BEFORE:
             return FollowUpStatus(
                 FollowUpBucket.VIEWING_CONFIRM,
                 0,
-                f"明天 {lead.viewing_scheduled_at.strftime('%H:%M')} 帶看，今天要跟客戶確認",
+                f"明天 {local_datetime(lead.viewing_scheduled_at):%H:%M} 帶看，今天要跟客戶確認",
             )
 
     if not interactions:
         # 客戶填了表但還沒有人碰過他。這時業務沒有機會設提醒，只能由系統盯。
-        waiting = (today - lead.created_at.date()).days
+        waiting = (today - local_date(lead.created_at)).days
         overdue = waiting - NEW_LEAD_GRACE_DAYS
         if overdue >= 0:
             return FollowUpStatus(

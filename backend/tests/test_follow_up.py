@@ -333,7 +333,7 @@ def _viewing_at(days_from_today: int, hour: int = 14) -> datetime:
     return datetime.combine(
         TODAY + timedelta(days=days_from_today),
         datetime.min.time().replace(hour=hour),
-        tzinfo=timezone.utc,
+        tzinfo=timezone(timedelta(hours=8)),
     )
 
 

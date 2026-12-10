@@ -1,6 +1,6 @@
 # 開發進度與後續規劃
 
-> 最後更新：2026-09-01
+> 最後更新：2026-12-10
 >
 > 這份文件記錄「做到哪裡」與「為什麼這樣做」。
 > 操作指令請看 [README.md](../README.md)，完整構想請看 [開發規劃書](../AI_CRM_Sales_Copilot_開發規劃.md)。
@@ -20,9 +20,20 @@
 | 6 | Quality：Testing / Logging / Error Handling / Security | 🟡 主要項目完成，兩項節流留到 Sprint 7 |
 | 7 | Deployment：CI/CD / 上線 | 🟡 **已經上線，收尾中 ← MVP** |
 | 8 | n8n Automation | ⬜ |
-| 9 | RAG Knowledge Base | ⬜ |
+| 9 | 房源搜尋連結與推薦紀錄 | ✅ 程式完成，待部署 |
 | 10 | AI Copilot | ⬜ |
 | 11 | Tool Calling Agent | ⬜ |
+
+### 2026-12-10：房源搜尋與程式碼修正
+
+- 客戶詳細頁新增 591 售屋搜尋入口。地區對照改用 591 公開網站地圖的 22 縣市、370 個行政區，而非少數個別地區的白名單；同名行政區讓業務選縣市，商圈／學校名稱在選定縣市後作為關鍵字。可用的售價、1～4 房、屋齡上限、含車位與公寓類型會一併帶入，無法確認的條件另列人工核對。許文彬的兩個車位仍須逐筆核對；蔡明宏的樓層條件亦須人工確認。
+- 業務可將 591 房源連結及推薦理由寫入客戶互動紀錄，並安排次日跟進。系統不抓取或保存平台房源內容。
+- Dashboard 改為分頁讀取全部客戶再統計，避免超過 API 單頁上限時數字不完整。
+- 跟進日期、帶看時間與範例資料改用台北時區；新增互動與 Lead 狀態／提醒日同一交易提交。
+- AI 需求解析新增個人及全站每日上限、輸入長度限制；PostgreSQL 以交易鎖序列化額度檢查。每日次數只計成功的分析。
+- 完整後端測試 349 個通過，前端 ESLint、TypeScript 與正式建置通過。尚未部署到線上環境。
+
+RAG 已在其他專案實作，不再列入此專案後續規劃。
 
 ### Sprint 1 完成內容
 
@@ -782,12 +793,12 @@ Render 支援直接跑 Python、資料庫在 Neon 雲端（本機不需要 Postg
 | Sprint | 內容 |
 |---|---|
 | 8 | n8n Automation：Webhook 建立客戶、每日 09:00 產生待辦並寄信 |
-| 9 | RAG：虛構公司知識庫、Chunking、Embedding、Vector DB、Citation |
+| 9 | 591 售屋搜尋連結、人工確認條件、推薦紀錄與次日跟進 |
 | 10 | AI Copilot：自然語言查詢 CRM、「今天最值得聯絡哪些客戶」 |
 | 11 | Tool Calling Agent：把穩定功能包成 Tools，Agent 作為 Orchestration Layer |
 
 > 規劃書的核心提醒：**不要先做 Agent，再想 Agent 可以做什麼。**
-> 先把 CRM、AI Parsing、Scoring、Follow-up、RAG 每個能力做好並驗證，最後才組合成 Agent。
+> 先把 CRM、AI Parsing、Scoring、Follow-up、房源搜尋每個能力做好並驗證，最後才組合成 Agent。RAG 已由其他專案實作，因此不列入本專案後續規劃。
 
 ---
 

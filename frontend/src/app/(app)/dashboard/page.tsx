@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { FollowUpItem } from "@/lib/api/types";
-import { useFollowUps, useLeads } from "@/lib/hooks/use-leads";
+import { useAllLeads, useFollowUps } from "@/lib/hooks/use-leads";
 import {
   LEAD_LEVEL_CLASS,
   LEAD_LEVEL_LABEL,
@@ -107,9 +107,7 @@ function FollowUpList({
 }
 
 export default function DashboardPage() {
-  // limit 拉到上限一次撈完：漏斗與各級人數要算的是全部客戶，
-  // 分頁只撈前 50 筆的話這些數字就是錯的。
-  const { data: leads, isLoading } = useLeads({ limit: 200 });
+  const { data: leads, isLoading } = useAllLeads();
   const { data: followUps } = useFollowUps();
 
   if (isLoading || !leads) {

@@ -8,7 +8,7 @@
 只有在跟資料庫比對時才換回 UTC。
 """
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from zoneinfo import ZoneInfo
 
 from app.core.config import settings
@@ -26,3 +26,20 @@ def local_day_start_utc(now: datetime | None = None) -> datetime:
     current = (now or datetime.now(UTC)).astimezone(tz)
     day_start = current.replace(hour=0, minute=0, second=0, microsecond=0)
     return day_start.astimezone(UTC)
+
+
+def local_today(now: datetime | None = None) -> date:
+    """以設定的業務時區取得今天的日期。"""
+    return (now or datetime.now(UTC)).astimezone(ZoneInfo(settings.LOCAL_TIMEZONE)).date()
+
+
+def local_date(value: datetime) -> date:
+    """將資料庫時間轉成業務時區的日期；測試資料的 naive 時間視為 UTC。"""
+    aware = value if value.tzinfo else value.replace(tzinfo=UTC)
+    return aware.astimezone(ZoneInfo(settings.LOCAL_TIMEZONE)).date()
+
+
+def local_datetime(value: datetime) -> datetime:
+    """將資料庫時間轉成業務時區的日期與時間。"""
+    aware = value if value.tzinfo else value.replace(tzinfo=UTC)
+    return aware.astimezone(ZoneInfo(settings.LOCAL_TIMEZONE))

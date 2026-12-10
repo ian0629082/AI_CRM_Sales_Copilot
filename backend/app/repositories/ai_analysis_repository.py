@@ -9,7 +9,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import func
+from sqlalchemy import func, text
 from sqlalchemy.orm import Session
 
 from app.models.ai_analysis import AIAnalysis
@@ -19,6 +19,11 @@ from app.models.lead import Lead
 class AIAnalysisRepository:
     def __init__(self, db: Session):
         self.db = db
+
+    def lock_daily_quota(self) -> None:
+        """在 PostgreSQL 上序列化額度檢查與寫入，避免並發請求同時超額。"""
+        if self.db.get_bind().dialect.name == "postgresql":
+            self.db.execute(text("SELECT pg_advisory_xact_lock(10592026)"))
 
     def create(self, analysis: AIAnalysis) -> AIAnalysis:
         self.db.add(analysis)
