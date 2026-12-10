@@ -16,7 +16,7 @@
 - 產生 Follow-up 建議
 - 整理客戶互動紀錄
 - 透過 Dashboard 掌握業務狀況
-- 後續加入 n8n 自動化
+- 後續加入每日跟進通知自動化
 - 依客戶需求產生 591 售屋搜尋連結並記錄推薦
 - 最終加入 AI Copilot / Agent
 
@@ -35,7 +35,7 @@
 3. 商業邏輯與 AI 判斷必須分開
 4. 可用規則判斷的事情，不應全部交給 LLM
 5. 每個 AI 功能都應該有可以驗證效果的方法
-6. 不要一開始同時做 Agent、n8n、Dashboard 等所有功能
+6. 不要一開始同時做 Agent、自動化、Dashboard 等所有功能
 7. 採用 Vertical Slice 開發，而不是 Backend 全做完才接 Frontend
 
 ---
@@ -116,9 +116,9 @@ CRM Dashboard
 未來版本：
 
 ```text
-客戶表單
+客戶表單（後續）
     ↓
-n8n
+程式化自動化
     ↓
 FastAPI
     ↓
@@ -158,7 +158,7 @@ AI Analysis
 後續：
 
 ```text
-                 n8n
+          GitHub Actions
                   │
                   ▼
                FastAPI
@@ -243,15 +243,15 @@ Backend 應包裝一層 AI Service，不要直接把模型 API 寫死在 Route �
 
 後續加入：
 
-**n8n**
+**Python + GitHub Actions**
 
 主要負責：
 
-- Webhook
-- 排程
-- Email 通知
-- Daily Follow-up
-- CRM Workflow Automation
+- 排程與手動觸發
+- 每日待跟進摘要
+- Gmail SMTP 測試通知
+- 同日防重複寄送
+- 註冊使用者訂閱與公開表單（後續）
 
 ### 房源搜尋
 
@@ -275,7 +275,7 @@ Backend 應包裝一層 AI Service，不要直接把模型 API 寫死在 Route �
 | Error Handling | ✅ |
 | Testing | ✅ |
 | Demo Deployment | ✅ |
-| n8n | V2 |
+| 每日跟進通知自動化 | V2 |
 | 房源搜尋與推薦紀錄 | V2 |
 | AI Copilot | V3 |
 | Agent | V3 |
@@ -1009,50 +1009,44 @@ Railway PostgreSQL
 
 ---
 
-### Phase 22：n8n Automation
+### Phase 22：每日跟進通知自動化
 
-MVP 穩定後再加入。
+MVP 穩定後加入。使用 Python 共用 CRM 跟進規則，由 GitHub Actions 排程或手動觸發；不使用 n8n。Demo 階段只寄一封測試摘要給指定收件地址，排程預設關閉。
 
 例如：
 
 ```text
-客戶 Web Form
+GitHub Actions（手動／排程）
        ↓
-      n8n
+Python 讀取 CRM 待跟進分類
        ↓
-Create Lead API
+組成單封摘要（每類最多一筆 Demo 客戶）
        ↓
-AI Analyze
-       ↓
-Lead Score
-       ↓
-通知業務
+Gmail SMTP → 指定測試信箱
 ```
 
 每天：
 
 ```text
-09:00
+09:17（台北時間；排程預設關閉）
  ↓
-n8n Schedule
+GitHub Actions Schedule
  ↓
-讀取 CRM API
+只處理明確啟用的通知對象
  ↓
-找出需要 Follow-up 客戶
- ↓
-產生今日待辦
+產生今日待辦摘要
  ↓
 Email 通知
 ```
 
-n8n 不建議直接寫 PostgreSQL。
+公開表單自動建立客戶、註冊使用者訂閱及信箱驗證留待後續階段。
 
 建議：
 
 ```text
-n8n
+通知工作
  ↓
-FastAPI
+共用 FastAPI 的 Service 規則
  ↓
 PostgreSQL
 ```
@@ -1230,15 +1224,16 @@ Backend Deploy       Render（直接跑 Python，不用 Docker，理由見 Phase
 
 > 第一版正式完成。
 
-### Sprint 8：Automation
+### Sprint 8：每日跟進通知自動化
 
 加入：
 
 ```text
-n8n
-Webhook
-Daily Follow-up
-Email Notification
+Python + GitHub Actions 排程與手動觸發
+沿用 CRM 的 Daily Follow-up 分類
+Gmail SMTP 寄送單封摘要
+預設關閉排程、同日防重複寄送
+註冊使用者訂閱與信箱驗證（後續階段）
 ```
 
 ### Sprint 9：房源搜尋與推薦紀錄
@@ -1354,7 +1349,7 @@ GitHub README 建議：
 ## 房源搜尋
 ## Database Schema
 ## API Documentation
-## n8n Workflow
+## Follow-up Automation
 ## Tech Stack
 ## Testing
 ## Deployment
@@ -1534,7 +1529,7 @@ Future Roadmap
 - 建立 AI Evaluation Dataset 驗證抽取效果
 - 建立 CRM Dashboard
 - 建立 CI/CD Pipeline
-- 後續加入 n8n Automation
+- 後續加入每日跟進通知自動化
 - 加入 591 售屋搜尋連結與推薦紀錄
 - 後續加入 AI Copilot / Tool Calling Agent
 
@@ -1578,7 +1573,7 @@ Deployment
 MVP 完成
 ────────────────────
         ↓
-n8n
+每日跟進通知自動化
         ↓
 房源搜尋與推薦紀錄
         ↓
@@ -1608,7 +1603,7 @@ PostgreSQL 負責資料
 LLM 處理非結構化資訊
 Rule Engine 處理可確定的商業規則
 Evaluation 驗證 AI 效果
-n8n 處理 Workflow Automation
+Python + GitHub Actions 處理每日跟進通知自動化
 房源搜尋提供平台連結與人工核對條件
 Agent 最後負責 Orchestration
 ```

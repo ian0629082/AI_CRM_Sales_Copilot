@@ -5,6 +5,7 @@ SQLAlchemy 要能建表、要能解析 relationship 字串（例如 "Lead"），
 """
 
 from app.models.ai_analysis import AIAnalysis
+from app.models.digest_delivery import DigestDelivery
 from app.models.enums import (
     InteractionType,
     LeadLevel,
@@ -20,6 +21,7 @@ from app.models.user import User
 
 __all__ = [
     "AIAnalysis",
+    "DigestDelivery",
     "Interaction",
     "InteractionType",
     "Lead",
