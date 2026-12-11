@@ -1,6 +1,6 @@
 # 開發進度與後續規劃
 
-> 最後更新：2026-12-10
+> 最後更新：2026-12-11
 >
 > 這份文件記錄「做到哪裡」與「為什麼這樣做」。
 > 操作指令請看 [README.md](../README.md)，完整構想請看 [開發規劃書](../AI_CRM_Sales_Copilot_開發規劃.md)。
@@ -19,8 +19,8 @@
 | 5 | Lead Scoring + Follow-up | ✅ 程式與評估都完成（holdout 13 筆已跑過） |
 | 6 | Quality：Testing / Logging / Error Handling / Security | 🟡 主要項目完成，兩項節流留到 Sprint 7 |
 | 7 | Deployment：CI/CD / 上線 | 🟡 **已經上線，收尾中 ← MVP** |
-| 8 | 每日跟進通知自動化（Python + GitHub Actions） | 🟡 程式完成，待測試寄信 |
-| 9 | 房源搜尋連結與推薦紀錄 | ✅ 程式完成，待部署 |
+| 8 | 每日跟進通知自動化（Python + GitHub Actions） | ✅ 已部署，開發者信箱收信驗證通過 |
+| 9 | 房源搜尋連結與推薦紀錄 | ✅ 已部署 |
 | 10 | AI Copilot | ⬜ |
 | 11 | Tool Calling Agent | ⬜ |
 
@@ -40,7 +40,13 @@ RAG 已在其他專案實作，不再列入此專案後續規劃。
 - 依現有待跟進分類組成一封摘要，三類各列最多一筆示範客戶；使用 Python 與 GitHub Actions，不依賴 n8n 或 OpenAI。
 - 手動執行預設只預覽；Gmail SMTP 寄送須明確選擇 `send-test` 並設定環境祕密。每日排程預設關閉，展示後不會持續寄送。
 - 記錄每個收件地址的寄送日期；同日重跑跳過，SMTP 失敗不計為成功寄送。
-- 本階段只寄給指定 Demo 測試信箱。註冊使用者自行填寫信箱、同意訂閱並驗證信箱後才收到排程摘要，列為下一階段，尚未實作。
+- 本階段只寄給專案設定的開發者信箱，供流程展示；不規劃開放註冊使用者自行填寫信箱或訂閱。
+
+### 2026-12-11：通知流程部署與驗收
+
+- 房源搜尋與通知功能已合併至 `main`，Vercel 與 Render 正式部署成功。
+- 通知 `preview` 成功統計 26 筆待辦且未寄信；`send-test` 已寄出摘要，開發者確認收件。
+- 每日排程開關 `FOLLOWUP_AUTOMATION_ENABLED` 未設定，展示後不會持續寄信。同日重跑跳過的程式測試已通過，線上重跑驗收尚未執行。
 
 ### Sprint 1 完成內容
 
@@ -799,7 +805,7 @@ Render 支援直接跑 Python、資料庫在 Neon 雲端（本機不需要 Postg
 
 | Sprint | 內容 |
 |---|---|
-| 8 | 每日跟進通知自動化：Python + GitHub Actions，Demo 單封摘要與防重複寄送；註冊使用者訂閱留待後續 |
+| 8 | 每日跟進通知自動化：Python + GitHub Actions，開發者信箱單封摘要與防重複寄送；不開放註冊使用者訂閱 |
 | 9 | 591 售屋搜尋連結、人工確認條件、推薦紀錄與次日跟進 |
 | 10 | AI Copilot：自然語言查詢 CRM、「今天最值得聯絡哪些客戶」 |
 | 11 | Tool Calling Agent：把穩定功能包成 Tools，Agent 作為 Orchestration Layer |
