@@ -20,6 +20,7 @@ export type AIAnalysis = Schemas["AIAnalysisRead"];
 export type ScoreReason = Schemas["ScoreReasonRead"];
 export type FollowUpItem = Schemas["FollowUpItem"];
 export type FollowUpResponse = Schemas["FollowUpResponse"];
+export type TodayPrioritiesResponse = Schemas["TodayPrioritiesResponse"];
 export type LeadAnalyzeResponse = Schemas["LeadAnalyzeResponse"];
 
 export type FollowUpSuggestion = Schemas["FollowUpSuggestion"];
