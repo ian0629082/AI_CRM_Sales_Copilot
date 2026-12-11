@@ -30,11 +30,17 @@ AI 驅動的房仲業務 CRM 助手：把客戶的自然語言需求轉成結構
 | 5 | Lead Scoring + AI Follow-up 建議 | ✅ |
 | 6 | Quality：Testing / Logging / Error Handling / Security | ✅ |
 | 7 | Deployment：CI/CD、Vercel + Render 上線 | ✅ **← MVP 完成** |
-| 8 | n8n Automation | ⬜ |
+| 8 | 每日跟進通知自動化（Python + GitHub Actions） | 🟡 程式完成，待測試寄信 |
 | 9 | 房源搜尋連結、推薦紀錄與既有問題修正 | ✅ 程式完成，待部署 |
 | 10～11 | AI Copilot / Tool Calling Agent | ⬜ |
 
-後端測試 **349 個**（本機完整測試通過）。
+後端測試 **354 個**（本機完整測試通過）。
+
+### 每日跟進通知自動化
+
+從既有待跟進規則產生一封摘要，三類待辦各列最多一筆示範客戶，附 CRM 連結；不自動呼叫 OpenAI。GitHub Actions 可手動預覽或寄一封測試信，也有每日排程，但排程**預設關閉**。寄送紀錄會避免同一收件地址在同一天收到重複摘要。詳細設定與驗收方式見 [通知自動化說明](docs/AUTOMATION.md)。
+
+目前只支援指定的 Demo 測試信箱；註冊使用者自行訂閱通知是後續階段，尚未開放。
 
 ## 技術選擇
 
