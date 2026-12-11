@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { TodayPriorities } from "@/components/copilot/today-priorities";
+import { AgentSearch } from "@/components/copilot/agent-search";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -155,6 +156,7 @@ export default function DashboardPage() {
       </div>
 
       <TodayPriorities />
+      <AgentSearch />
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="客戶總數" value={leads.total} />

@@ -21,6 +21,7 @@ export type ScoreReason = Schemas["ScoreReasonRead"];
 export type FollowUpItem = Schemas["FollowUpItem"];
 export type FollowUpResponse = Schemas["FollowUpResponse"];
 export type TodayPrioritiesResponse = Schemas["TodayPrioritiesResponse"];
+export type AgentSearchResponse = Schemas["AgentSearchResponse"];
 export type LeadAnalyzeResponse = Schemas["LeadAnalyzeResponse"];
 
 export type FollowUpSuggestion = Schemas["FollowUpSuggestion"];
