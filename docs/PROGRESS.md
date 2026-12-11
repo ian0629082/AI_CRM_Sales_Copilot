@@ -19,7 +19,7 @@
 | 5 | Lead Scoring + Follow-up | ✅ 程式與評估都完成（holdout 13 筆已跑過） |
 | 6 | Quality：Testing / Logging / Error Handling / Security | 🟡 主要項目完成，兩項節流留到 Sprint 7 |
 | 7 | Deployment：CI/CD / 上線 | 🟡 **已經上線，收尾中 ← MVP** |
-| 8 | n8n Automation | ⬜ |
+| 8 | 每日跟進通知自動化（Python + GitHub Actions） | 🟡 程式完成，待測試寄信 |
 | 9 | 房源搜尋連結與推薦紀錄 | ✅ 程式完成，待部署 |
 | 10 | AI Copilot | ⬜ |
 | 11 | Tool Calling Agent | ⬜ |
@@ -34,6 +34,13 @@
 - 完整後端測試 349 個通過，前端 ESLint、TypeScript 與正式建置通過。尚未部署到線上環境。
 
 RAG 已在其他專案實作，不再列入此專案後續規劃。
+
+### 2026-12-10：每日跟進通知自動化
+
+- 依現有待跟進分類組成一封摘要，三類各列最多一筆示範客戶；使用 Python 與 GitHub Actions，不依賴 n8n 或 OpenAI。
+- 手動執行預設只預覽；Gmail SMTP 寄送須明確選擇 `send-test` 並設定環境祕密。每日排程預設關閉，展示後不會持續寄送。
+- 記錄每個收件地址的寄送日期；同日重跑跳過，SMTP 失敗不計為成功寄送。
+- 本階段只寄給指定 Demo 測試信箱。註冊使用者自行填寫信箱、同意訂閱並驗證信箱後才收到排程摘要，列為下一階段，尚未實作。
 
 ### Sprint 1 完成內容
 
@@ -406,7 +413,7 @@ Sprint 1、2 完全沒有 AI 也能正常運作的 CRM。即使 LLM API 全掛�
 Model 是資料庫的樣子，Schema 是 API 對外的承諾。改資料庫欄位不會直接打爛前端。
 
 **商業邏輯集中在 Service 層。**
-API route 只負責收發 HTTP，Repository 只負責讀寫資料庫。日後 n8n（Sprint 8）與 Agent（Sprint 11）也要新增客戶與互動，共用同一套規則，不必抄第二遍。
+API route 只負責收發 HTTP，Repository 只負責讀寫資料庫。Sprint 8 的通知工作與日後 Agent（Sprint 11）共用 Service 規則，不必抄第二遍。
 
 **Service 不知道 HTTP 存在。**
 它丟 `NotFoundError`，由 `main.py` 的 exception handler 翻譯成 404。
@@ -792,7 +799,7 @@ Render 支援直接跑 Python、資料庫在 Neon 雲端（本機不需要 Postg
 
 | Sprint | 內容 |
 |---|---|
-| 8 | n8n Automation：Webhook 建立客戶、每日 09:00 產生待辦並寄信 |
+| 8 | 每日跟進通知自動化：Python + GitHub Actions，Demo 單封摘要與防重複寄送；註冊使用者訂閱留待後續 |
 | 9 | 591 售屋搜尋連結、人工確認條件、推薦紀錄與次日跟進 |
 | 10 | AI Copilot：自然語言查詢 CRM、「今天最值得聯絡哪些客戶」 |
 | 11 | Tool Calling Agent：把穩定功能包成 Tools，Agent 作為 Orchestration Layer |

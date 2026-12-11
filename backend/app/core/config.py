@@ -89,6 +89,12 @@ class Settings(BaseSettings):
     # 「每天」對使用者而言是他當地的每天。
     LOCAL_TIMEZONE: str = "Asia/Taipei"
 
+    # 通知自動化預設不寄信。正式寄送只在手動確認或明確啟用時執行。
+    FOLLOWUP_AUTOMATION_ENABLED: bool = False
+    FOLLOWUP_TEST_RECIPIENT: str = ""
+    GMAIL_SENDER_EMAIL: str = ""
+    GMAIL_APP_PASSWORD: str = ""
+
     @field_validator("JWT_SECRET")
     @classmethod
     def jwt_secret_must_be_strong(cls, v: str) -> str:
