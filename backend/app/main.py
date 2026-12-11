@@ -10,7 +10,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import auth, copilot, interactions, leads
+from app.api import agent, auth, copilot, interactions, leads
 from app.core.build_info import current_build
 from app.core.config import settings
 from app.core.exceptions import AppError
@@ -82,6 +82,7 @@ app.include_router(auth.router, prefix=settings.API_V1_PREFIX)
 app.include_router(leads.router, prefix=settings.API_V1_PREFIX)
 app.include_router(interactions.router, prefix=settings.API_V1_PREFIX)
 app.include_router(copilot.router, prefix=settings.API_V1_PREFIX)
+app.include_router(agent.router, prefix=settings.API_V1_PREFIX)
 
 
 @app.get("/health", tags=["system"])

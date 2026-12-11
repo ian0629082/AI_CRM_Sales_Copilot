@@ -247,6 +247,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/agent/search-leads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Search Leads */
+        post: operations["search_leads_api_v1_agent_search_leads_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -303,6 +320,43 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+        };
+        /** AgentLead */
+        AgentLead: {
+            /** Lead Id */
+            lead_id: number;
+            /** Name */
+            name: string;
+            /** Score */
+            score: number;
+            /** Status */
+            status: string;
+            /** Location */
+            location: string | null;
+            /** Budget Max */
+            budget_max: number | null;
+            /** Follow Up Reason */
+            follow_up_reason: string | null;
+            /** Score Reasons */
+            score_reasons: string[];
+        };
+        /** AgentSearchRequest */
+        AgentSearchRequest: {
+            /** Question */
+            question: string;
+        };
+        /** AgentSearchResponse */
+        AgentSearchResponse: {
+            /** Question */
+            question: string;
+            /** Overview */
+            overview: string;
+            /** Leads */
+            leads: components["schemas"]["AgentLead"][];
+            /** Total Matches */
+            total_matches: number;
+            /** Api Calls Used */
+            api_calls_used: number;
         };
         /**
          * FollowUpAnalysisRead
@@ -1361,6 +1415,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TodayPrioritiesResponse"];
+                };
+            };
+        };
+    };
+    search_leads_api_v1_agent_search_leads_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentSearchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentSearchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
