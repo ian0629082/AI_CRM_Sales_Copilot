@@ -17,12 +17,14 @@
 | 3 | AI Requirement Parsing | ✅ |
 | 4 | AI Evaluation Dataset | ✅ |
 | 5 | Lead Scoring + Follow-up | ✅ 程式與評估都完成（holdout 13 筆已跑過） |
-| 6 | Quality：Testing / Logging / Error Handling / Security | 🟡 主要項目完成，兩項節流留到 Sprint 7 |
-| 7 | Deployment：CI/CD / 上線 | 🟡 **已經上線，收尾中 ← MVP** |
+| 6 | Quality：Testing / Logging / Error Handling / Security | ✅ 已完成；原先延後的 AI 使用量限制已加入 |
+| 7 | Deployment：CI/CD / 上線 | ✅ 已上線，MVP 完成 |
 | 8 | 每日跟進通知自動化（Python + GitHub Actions） | ✅ 已部署，開發者信箱收信驗證通過 |
 | 9 | 房源搜尋連結與推薦紀錄 | ✅ 已部署 |
 | 10 | AI Copilot | ✅ 今日優先聯絡已部署並完成正式環境驗收 |
 | 11 | Tool Calling Agent | ✅ 跨客戶查詢已部署並完成正式環境驗收 |
+
+> 交付範圍與展示步驟整理於 [專案交付總結](HANDOFF.md)。以下各 Sprint 記錄保留當時的決策與測試數字，不能當作最新狀態。
 
 ### 2026-12-10：房源搜尋與程式碼修正
 
@@ -624,7 +626,7 @@ v2 的 prompt 是看著 v1 在開發集上的錯誤寫出來的，它在開發�
 > 空的不代表 autogenerate 漏掉了什麼，這次它是對的，
 > 但你要打開看過才知道是哪一種。
 
-### 已經決定、但要等未來 Sprint 才實作的
+### 早期保留構想（不列入目前交付範圍）
 
 **公開表單的「需求敘述」設成必填。**（等做到對外的 Lead 收集表單時）
 
@@ -785,7 +787,7 @@ AI 回 `null` 代表「客戶沒提到」，不代表「業務填錯了」。
 
 ---
 
-## 四、後續 Sprint 規劃
+## 四、Sprint 6～11 原始規劃（歷史紀錄）
 
 ### Sprint 6：Quality
 
@@ -923,7 +925,9 @@ cd frontend && npm run gen:api
 
 ---
 
-## 六、下一步：Sprint 7 Deployment
+## 六、Sprint 7 部署前計畫（歷史紀錄）
+
+以下保留當時尚未部署的工作清單；目前狀態請看文件開頭的進度表。
 
 Sprint 0～6 的程式都完成了，已合併進 `develop` 並推送。後端測試 **323 個**。
 Sprint 6 標成 🟡 是因為兩項節流刻意留到這裡做（見下方第三點），不是漏掉。

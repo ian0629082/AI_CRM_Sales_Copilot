@@ -15,8 +15,9 @@ AI 驅動的房仲業務 CRM 助手：把客戶的自然語言需求轉成結構
 > ⚠️ 後端跑在 Render 免費方案，閒置 15 分鐘會休眠，**第一個請求要等 50 秒以上**。
 > 畫面會顯示「伺服器正在喚醒」的提示，不是壞掉。
 
-完整規劃見 [AI_CRM_Sales_Copilot_開發規劃.md](AI_CRM_Sales_Copilot_開發規劃.md)，
-開發進度與所有設計決策的理由見 [docs/PROGRESS.md](docs/PROGRESS.md)。
+交付範圍與展示步驟見 [專案交付總結](docs/HANDOFF.md)；
+原始規劃見 [AI_CRM_Sales_Copilot_開發規劃.md](AI_CRM_Sales_Copilot_開發規劃.md)，
+開發過程與設計決策見 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
 ## 目前進度
 
@@ -270,6 +271,8 @@ AI（會呼叫 OpenAI，沒設 key 時回 503）：
 |---|---|---|
 | POST | `/leads/{id}/analyze` | 解析客戶原話，結果寫回需求欄位 |
 | POST | `/leads/{id}/follow-up-suggestion` | 產生跟進建議，**不改動客戶的任何欄位** |
+| POST | `/copilot/today-priorities` | 依 CRM 規則挑選今日優先聯絡客戶，由 AI 整理下一步 |
+| POST | `/agent/search-leads` | 以自然語言查詢自己的客戶名單；每次模型呼叫計入每日額度 |
 
 互動紀錄（巢狀在 Lead 底下，因為它不會單獨存在）：
 
