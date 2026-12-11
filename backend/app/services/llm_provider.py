@@ -42,6 +42,21 @@ class LLMResponse:
     completion_tokens: int | None = None
 
 
+@dataclass(frozen=True)
+class AgentToolCall:
+    call_id: str
+    name: str
+    arguments: str
+
+
+@dataclass(frozen=True)
+class AgentTurn:
+    content: str | None
+    tool_calls: list[AgentToolCall]
+    assistant_message: dict[str, Any]
+    model: str
+
+
 class LLMProvider(Protocol):
     """所有 LLM 供應商都要長這樣。
 
@@ -61,6 +76,16 @@ class LLMProvider(Protocol):
         json_schema: dict[str, Any],
     ) -> LLMResponse:
         """要求模型依照 json_schema 回傳 JSON 字串。"""
+        ...
+
+    def agent_turn(
+        self,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]],
+        *,
+        require_tool: bool = False,
+    ) -> AgentTurn:
+        """Agent 一回合，可回傳工具要求或最終文字。"""
         ...
 
 
@@ -123,3 +148,31 @@ class OpenAIProvider:
             prompt_tokens=usage.prompt_tokens if usage else None,
             completion_tokens=usage.completion_tokens if usage else None,
         )
+
+    def agent_turn(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]], *, require_tool: bool = False) -> AgentTurn:
+        """一次真正的 function calling 回合；工具由後端自行執行。"""
+        try:
+            completion = self._client.chat.completions.create(
+                model=self._model,
+                messages=messages,
+                tools=tools,
+                tool_choice="required" if require_tool else "auto",
+                parallel_tool_calls=False,
+            )
+        except APITimeoutError as exc:
+            raise LLMError(f"呼叫 {self._model} 逾時") from exc
+        except APIError as exc:
+            raise LLMError(f"呼叫 {self._model} 失敗：{exc}") from exc
+
+        message = completion.choices[0].message
+        calls = [
+            AgentToolCall(call_id=call.id, name=call.function.name, arguments=call.function.arguments)
+            for call in (message.tool_calls or [])
+        ]
+        assistant_message: dict[str, Any] = {"role": "assistant", "content": message.content}
+        if calls:
+            assistant_message["tool_calls"] = [
+                {"id": call.call_id, "type": "function", "function": {"name": call.name, "arguments": call.arguments}}
+                for call in calls
+            ]
+        return AgentTurn(message.content, calls, assistant_message, completion.model)

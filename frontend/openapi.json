@@ -702,6 +702,52 @@
         ]
       }
     },
+    "/api/v1/agent/search-leads": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Search Leads",
+        "operationId": "search_leads_api_v1_agent_search_leads_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentSearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentSearchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/health": {
       "get": {
         "tags": [
@@ -806,6 +852,131 @@
         ],
         "title": "AIAnalysisRead",
         "description": "一次 AI 分析的紀錄，回給前端用來顯示「AI 解析」徽章與分析時間。"
+      },
+      "AgentLead": {
+        "properties": {
+          "lead_id": {
+            "type": "integer",
+            "title": "Lead Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "budget_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Max"
+          },
+          "follow_up_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Follow Up Reason"
+          },
+          "score_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Score Reasons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lead_id",
+          "name",
+          "score",
+          "status",
+          "location",
+          "budget_max",
+          "follow_up_reason",
+          "score_reasons"
+        ],
+        "title": "AgentLead"
+      },
+      "AgentSearchRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Question"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "AgentSearchRequest"
+      },
+      "AgentSearchResponse": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "overview": {
+            "type": "string",
+            "title": "Overview"
+          },
+          "leads": {
+            "items": {
+              "$ref": "#/components/schemas/AgentLead"
+            },
+            "type": "array",
+            "title": "Leads"
+          },
+          "total_matches": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Matches"
+          },
+          "api_calls_used": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Api Calls Used"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "overview",
+          "leads",
+          "total_matches",
+          "api_calls_used"
+        ],
+        "title": "AgentSearchResponse"
       },
       "FollowUpAnalysisRead": {
         "properties": {
