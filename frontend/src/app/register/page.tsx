@@ -20,6 +20,7 @@ import { Label } from "@/components/ui/label";
 import * as authApi from "@/lib/api/auth";
 import { ApiError } from "@/lib/api/client";
 import { useAuth } from "@/lib/auth-context";
+import { getToken } from "@/lib/auth-storage";
 
 // 這裡的規則刻意與後端一致：密碼至少 8 字元、不超過 72 bytes。
 // 前端驗證是為了即時回饋，後端驗證才是真正的防線 —— 兩邊都要有。
@@ -38,7 +39,7 @@ const registerSchema = z.object({
 type RegisterForm = z.infer<typeof registerSchema>;
 
 export default function RegisterPage() {
-  const { login } = useAuth();
+  const { login, logout, user } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
@@ -62,18 +63,19 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/30 p-4">
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle className="text-2xl">註冊</CardTitle>
+    <main className="flex min-h-screen items-center justify-center bg-muted/30 p-4 sm:p-6">
+      <Card className="w-full max-w-lg gap-5 py-7 sm:py-8">
+        <CardHeader className="px-6 sm:px-8">
+          <CardTitle className="text-3xl">註冊</CardTitle>
           <CardDescription>建立業務帳號</CardDescription>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <CardContent className="px-6 sm:px-8">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
             <div className="space-y-2">
               <Label htmlFor="name">姓名</Label>
               <Input
                 id="name"
+                className="h-11 px-3"
                 autoComplete="name"
                 placeholder="王小明"
                 aria-invalid={Boolean(errors.name)}
@@ -88,6 +90,7 @@ export default function RegisterPage() {
               <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
+                className="h-11 px-3"
                 type="email"
                 autoComplete="email"
                 placeholder="you@example.com"
@@ -103,6 +106,7 @@ export default function RegisterPage() {
               <Label htmlFor="password">密碼</Label>
               <Input
                 id="password"
+                className="h-11 px-3"
                 type="password"
                 autoComplete="new-password"
                 aria-invalid={Boolean(errors.password)}
@@ -119,15 +123,24 @@ export default function RegisterPage() {
               </p>
             ) : null}
 
-            <Button type="submit" className="w-full" disabled={isSubmitting}>
+            <Button type="submit" className="h-11 w-full" disabled={isSubmitting}>
               {isSubmitting ? "註冊中..." : "註冊"}
             </Button>
           </form>
 
           <p className="mt-4 text-center text-sm text-muted-foreground">
             已經有帳號？
-            <Link href="/login" className="ml-1 text-primary hover:underline">
-              登入
+            <Link
+              href="/login"
+              className="ml-1 text-primary hover:underline"
+              onClick={(event) => {
+                if (getToken() !== null) {
+                  event.preventDefault();
+                  logout();
+                }
+              }}
+            >
+              {user ? "切換帳號登入" : "登入"}
             </Link>
           </p>
         </CardContent>

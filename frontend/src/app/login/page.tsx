@@ -43,7 +43,7 @@ export default function LoginPage() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [demoPending, setDemoPending] = useState(false);
 
-  // 已經登入的人不該再看到登入頁
+  // 從註冊頁切換帳號時會先登出；直接進入登入頁的已登入者仍回總覽。
   useEffect(() => {
     if (!isLoading && user) router.replace("/dashboard");
   }, [isLoading, user, router]);
@@ -82,18 +82,19 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/30 p-4">
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle className="text-2xl">登入</CardTitle>
+    <main className="flex min-h-screen items-center justify-center bg-muted/30 p-4 sm:p-6">
+      <Card className="w-full max-w-lg gap-5 py-7 sm:py-8">
+        <CardHeader className="px-6 sm:px-8">
+          <CardTitle className="text-3xl">登入</CardTitle>
           <CardDescription>AI CRM Sales Copilot</CardDescription>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <CardContent className="px-6 sm:px-8">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
+                className="h-11 px-3"
                 type="email"
                 autoComplete="email"
                 placeholder="you@example.com"
@@ -109,6 +110,7 @@ export default function LoginPage() {
               <Label htmlFor="password">密碼</Label>
               <Input
                 id="password"
+                className="h-11 px-3"
                 type="password"
                 autoComplete="current-password"
                 aria-invalid={Boolean(errors.password)}
@@ -127,7 +129,7 @@ export default function LoginPage() {
 
             <Button
               type="submit"
-              className="w-full"
+              className="h-11 w-full"
               disabled={isSubmitting || demoPending}
             >
               {isSubmitting ? "登入中..." : "登入"}
@@ -144,7 +146,7 @@ export default function LoginPage() {
             <Button
               type="button"
               variant="outline"
-              className="w-full"
+              className="h-11 w-full"
               onClick={onTryDemo}
               disabled={isSubmitting || demoPending}
             >
