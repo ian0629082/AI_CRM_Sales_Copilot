@@ -29,7 +29,7 @@ export function TodayPriorities() {
 
   return (
     <Card className="overflow-hidden border-amber-300/60 dark:border-amber-700/50">
-      <CardHeader className="gap-3 bg-amber-50/70 sm:flex sm:flex-row sm:items-center sm:justify-between dark:bg-amber-950/20">
+      <CardHeader className="flex flex-col items-start gap-3 bg-amber-50/70 dark:bg-amber-950/20">
         <div className="space-y-1">
           <CardTitle className="flex items-center gap-2 text-base">
             <Sparkles className="size-4 text-amber-700 dark:text-amber-400" aria-hidden="true" />
@@ -37,7 +37,7 @@ export function TodayPriorities() {
           </CardTitle>
           <p className="text-sm text-muted-foreground">今天最值得聯絡哪些客戶？為什麼？</p>
         </div>
-        <Button onClick={() => void run()} disabled={loading} className="w-full sm:w-auto">
+        <Button onClick={() => void run()} disabled={loading} className="w-full">
           {loading ? "正在整理待辦…" : result ? "重新詢問" : "詢問 Copilot"}
         </Button>
       </CardHeader>

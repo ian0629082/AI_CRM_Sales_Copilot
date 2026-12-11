@@ -45,9 +45,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-col bg-muted/20">
       <header className="border-b bg-background">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <nav className="flex items-center gap-6">
-            <Link href="/dashboard" className="font-semibold">
-              AI CRM Sales Copilot
+          <nav className="flex min-w-0 items-center gap-3 sm:gap-6">
+            <Link href="/dashboard" className="shrink-0 font-semibold">
+              <span className="sm:hidden">AI CRM</span>
+              <span className="hidden sm:inline">AI CRM Sales Copilot</span>
             </Link>
             <Link
               href="/dashboard"

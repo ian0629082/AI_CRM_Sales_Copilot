@@ -107,7 +107,53 @@ export default function LeadsPage() {
         </div>
       ) : null}
 
-      <div className="rounded-md border bg-background">
+      <div className="space-y-2 md:hidden" aria-label="客戶列表">
+        {isLoading ? (
+          Array.from({ length: 5 }).map((_, index) => (
+            <Skeleton key={index} className="h-28 w-full rounded-lg" />
+          ))
+        ) : data && data.items.length > 0 ? (
+          data.items.map((lead) => (
+            <Link
+              key={lead.id}
+              href={`/leads/${lead.id}`}
+              className="block rounded-lg border bg-background p-4 transition-colors hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <span className="flex items-start justify-between gap-3">
+                <span className="min-w-0">
+                  <span className="block font-semibold">
+                    {lead.name}
+                    {lead.follow_up_muted ? (
+                      <span className="ml-1 text-xs font-normal text-muted-foreground" title="已關閉跟進提醒">🔕</span>
+                    ) : null}
+                  </span>
+                  <Badge variant="secondary" className={`mt-1 ${LEAD_STATUS_CLASS[lead.status]}`}>
+                    {LEAD_STATUS_LABEL[lead.status]}
+                  </Badge>
+                </span>
+                <span className="shrink-0 text-right">
+                  <span className="block text-lg font-semibold tabular-nums">{lead.lead_score ?? "—"}</span>
+                  <span className="block text-xs text-muted-foreground">Lead Score</span>
+                </span>
+              </span>
+              <span className="mt-3 flex flex-wrap gap-x-3 gap-y-1 border-t pt-3 text-sm text-muted-foreground">
+                <span>{lead.location ?? "區域未填"}</span>
+                <span>{formatBudgetRange(lead.budget_min, lead.budget_max, lead.budget_is_approximate)}</span>
+                {lead.rooms ? <span>{lead.rooms} 房</span> : null}
+              </span>
+              <span className="mt-2 block text-xs text-muted-foreground">建立於 {formatDate(lead.created_at)}</span>
+            </Link>
+          ))
+        ) : (
+          <div className="rounded-lg border bg-background px-4 py-10 text-center text-sm text-muted-foreground">
+            {keyword || status !== ALL_STATUS
+              ? "沒有符合條件的客戶"
+              : "還沒有客戶，點右上角新增第一位"}
+          </div>
+        )}
+      </div>
+
+      <div className="hidden rounded-md border bg-background md:block">
         <Table>
           <TableHeader>
             <TableRow>
