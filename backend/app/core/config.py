@@ -82,6 +82,8 @@ class Settings(BaseSettings):
     PARSING_DAILY_LIMIT: int = 10
     PARSING_GLOBAL_DAILY_LIMIT: int = 30
     PARSING_MAX_CHARS: int = 2000
+    COPILOT_DAILY_LIMIT: int = 3
+    COPILOT_GLOBAL_DAILY_LIMIT: int = 10
 
     # 日界線用台北時間算，不用 UTC。
     # 伺服器跑在 UTC，若照 UTC 算，額度會在台灣時間早上八點重置 ——

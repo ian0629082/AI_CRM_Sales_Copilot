@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { TodayPriorities } from "@/components/copilot/today-priorities";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -152,6 +153,8 @@ export default function DashboardPage() {
         <h1 className="text-2xl font-semibold">總覽</h1>
         <p className="text-sm text-muted-foreground">今天該做什麼，看這一頁</p>
       </div>
+
+      <TodayPriorities />
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="客戶總數" value={leads.total} />
